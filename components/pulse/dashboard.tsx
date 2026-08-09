@@ -54,7 +54,7 @@ export function Dashboard() {
           Loading monitors…
         </p>
       ) : list.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border py-16 text-center">
+        <div className="glass-subtle rounded-2xl py-16 text-center">
           <p className="text-sm text-muted-foreground">
             No monitors yet. Add your first endpoint above.
           </p>

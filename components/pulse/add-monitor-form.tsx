@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 
 const inputClass =
-  'w-full rounded-md border border-input bg-secondary px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring'
+  'glass-subtle w-full rounded-xl px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/60'
 
 export function AddMonitorForm({ onAdded }: { onAdded: () => void }) {
   const [open, setOpen] = useState(false)
@@ -45,7 +45,7 @@ export function AddMonitorForm({ onAdded }: { onAdded: () => void }) {
 
   if (!open) {
     return (
-      <Button onClick={() => setOpen(true)} size="sm">
+      <Button onClick={() => setOpen(true)} size="sm" className="self-start rounded-full px-5">
         Add monitor
       </Button>
     )
@@ -54,7 +54,7 @@ export function AddMonitorForm({ onAdded }: { onAdded: () => void }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex w-full flex-col gap-3 rounded-lg border border-border bg-card p-4"
+      className="glass flex w-full flex-col gap-3 rounded-2xl p-4"
     >
       <div className="flex flex-col gap-3 md:flex-row">
         <label className="flex flex-1 flex-col gap-1.5">

@@ -18,7 +18,7 @@ interface StatusData {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-1 rounded-lg border border-border bg-card p-4">
+    <div className="glass flex flex-col gap-1 rounded-2xl p-4">
       <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
         {label}
       </span>
@@ -95,7 +95,7 @@ export function StatusPage({ slug }: { slug: string }) {
         />
       </section>
 
-      <section aria-label="Response times" className="rounded-lg border border-border bg-card p-4">
+      <section aria-label="Response times" className="glass rounded-2xl p-4">
         <h2 className="mb-3 font-mono text-xs uppercase tracking-wide text-muted-foreground">
           Response time — last {data.checks.length} checks
         </h2>
@@ -107,7 +107,7 @@ export function StatusPage({ slug }: { slug: string }) {
           Incident history
         </h2>
         {data.incidents.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+          <p className="glass-subtle rounded-2xl p-6 text-center text-sm text-muted-foreground">
             No incidents recorded.
           </p>
         ) : (
@@ -115,7 +115,7 @@ export function StatusPage({ slug }: { slug: string }) {
             {data.incidents.map((inc) => (
               <li
                 key={inc.id}
-                className="flex items-start gap-3 rounded-lg border border-border bg-card p-4"
+                className="glass flex items-start gap-3 rounded-2xl p-4"
               >
                 <span
                   className={`mt-1 size-2 shrink-0 rounded-full ${
