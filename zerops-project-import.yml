@@ -1,0 +1,38 @@
+# Pulse — one-shot Zerops project import
+#
+# Creates the full infrastructure: db (PostgreSQL 17) + app (Next.js) + worker (checker).
+#
+# HOW TO USE:
+#   1. Replace <YOUR_GITHUB_REPO_URL> below with your PUBLIC repo URL
+#      (plain URL, no trailing .git — a .git suffix or private repo fails the build).
+#   2. Zerops dashboard → Projects → "Import a project" → paste this file.
+#      Or CLI: zcli project project-import zerops-project-import.yml
+#
+# After import, run db/schema.sql against the db service (see README).
+
+project:
+  name: pulse
+  description: "Pulse — self-hosted uptime monitoring with public status pages"
+  tags:
+    - hackathon
+    - zerops-challenge
+
+services:
+  # PostgreSQL — created first so app/worker can resolve its credentials
+  - hostname: db
+    type: postgresql@17
+    mode: NON_HA
+    priority: 10
+
+  # Next.js app — dashboard, public status pages, API
+  - hostname: app
+    type: nodejs@22
+    buildFromGit: <YOUR_GITHUB_REPO_URL>
+    enableSubdomainAccess: true
+    priority: 5
+
+  # Checker worker — pings monitors on an interval via app's private URL
+  - hostname: worker
+    type: nodejs@22
+    buildFromGit: <YOUR_GITHUB_REPO_URL>
+    priority: 1
