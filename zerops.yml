@@ -19,7 +19,8 @@ zerops:
     build:
       base: nodejs@22
       buildCommands:
-        - corepack enable
+        # pin pnpm 10 — the container's default pnpm can't read lockfileVersion 9.0
+        - npm install -g pnpm@10.34.3
         - pnpm install --frozen-lockfile
         - pnpm build
       cache: node_modules
