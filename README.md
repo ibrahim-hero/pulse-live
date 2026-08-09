@@ -6,8 +6,8 @@ Pulse watches your websites and APIs around the clock, records response times, o
 
 ## Live
 
-- **App:** `https://<your-zerops-url>` (dashboard)
-- **Example status page:** `https://<your-zerops-url>/status/<slug>`
+- **App:** https://app-2e1e-3000.prg1.zerops.app (dashboard)
+- **Status pages:** `https://app-2e1e-3000.prg1.zerops.app/status/<slug>` (per monitor)
 
 ## How Zerops is used
 
