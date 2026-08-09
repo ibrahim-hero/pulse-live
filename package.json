@@ -1,7 +1,8 @@
 {
-  "name": "my-project",
+  "name": "pulse",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.34.3",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

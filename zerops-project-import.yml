@@ -3,10 +3,8 @@
 # Creates the full infrastructure: db (PostgreSQL 17) + app (Next.js) + worker (checker).
 #
 # HOW TO USE:
-#   1. Replace <YOUR_GITHUB_REPO_URL> below with your PUBLIC repo URL
-#      (plain URL, no trailing .git — a .git suffix or private repo fails the build).
-#   2. Zerops dashboard → Projects → "Import a project" → paste this file.
-#      Or CLI: zcli project project-import zerops-project-import.yml
+#   Zerops dashboard → Projects → "Import a project" → paste this file.
+#   Or CLI: zcli project project-import zerops-project-import.yml
 #
 # After import, run db/schema.sql against the db service (see README).
 
@@ -27,12 +25,12 @@ services:
   # Next.js app — dashboard, public status pages, API
   - hostname: app
     type: nodejs@22
-    buildFromGit: <YOUR_GITHUB_REPO_URL>
+    buildFromGit: https://github.com/ibrahim-hero/pulse-live
     enableSubdomainAccess: true
     priority: 5
 
   # Checker worker — pings monitors on an interval via app's private URL
   - hostname: worker
     type: nodejs@22
-    buildFromGit: <YOUR_GITHUB_REPO_URL>
+    buildFromGit: https://github.com/ibrahim-hero/pulse-live
     priority: 1
