@@ -1,0 +1,52 @@
+# Pulse — Zerops deployment
+#
+# Architecture (all services on the Zerops private network):
+#   app    — Next.js 16 (dashboard, public status pages, API)
+#   worker — Node.js checker loop (calls app's /api/worker/run)
+#   db     — PostgreSQL 17 (import separately, see project import below)
+#
+# Project import (create the database via Zerops project import YAML):
+#   services:
+#     - hostname: db
+#       type: postgresql@17
+#       mode: NON_HA
+#
+# The app's DATABASE_URL should point at the db service:
+#   postgresql://${db_user}:${db_password}@db:5432/${db_dbName}
+
+zerops:
+  - setup: app
+    build:
+      base: nodejs@22
+      buildCommands:
+        - corepack enable
+        - pnpm install --frozen-lockfile
+        - pnpm build
+      deployFiles:
+        - .next
+        - public
+        - package.json
+        - pnpm-lock.yaml
+        - next.config.mjs
+        - node_modules
+    run:
+      base: nodejs@22
+      ports:
+        - port: 3000
+          httpSupport: true
+      envVariables:
+        NODE_ENV: production
+        DATABASE_URL: postgresql://${db_user}:${db_password}@db:5432/${db_dbName}
+      start: pnpm start
+
+  - setup: worker
+    build:
+      base: nodejs@22
+      deployFiles:
+        - worker
+    run:
+      base: nodejs@22
+      envVariables:
+        APP_URL: http://app:3000
+        WORKER_INTERVAL_MS: '15000'
+      start: node worker/index.mjs
