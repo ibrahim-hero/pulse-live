@@ -52,7 +52,7 @@ export function MonitorRow({
   }
 
   return (
-    <li className="glass rounded-2xl">
+    <li className={`glass rounded-2xl ${status === 'down' ? 'alarm-border' : ''}`}>
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
@@ -79,7 +79,9 @@ export function MonitorRow({
               ? 'text-success'
               : status === 'down'
                 ? 'text-destructive'
-                : 'text-muted-foreground'
+                : status === 'degraded'
+                  ? 'text-warning'
+                  : 'text-muted-foreground'
           }`}
         >
           {STATUS_LABELS[status]}
