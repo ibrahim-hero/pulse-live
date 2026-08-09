@@ -3,13 +3,15 @@ import type { MonitorStatus } from './types'
 
 const STATUS_STYLES: Record<MonitorStatus, string> = {
   up: 'bg-success pulse-up',
-  down: 'bg-destructive',
+  degraded: 'bg-warning pulse-up',
+  down: 'bg-destructive pulse-alarm',
   paused: 'bg-muted-foreground',
   pending: 'bg-muted-foreground/50',
 }
 
 export const STATUS_LABELS: Record<MonitorStatus, string> = {
   up: 'Operational',
+  degraded: 'Degraded',
   down: 'Down',
   paused: 'Paused',
   pending: 'Pending first check',
