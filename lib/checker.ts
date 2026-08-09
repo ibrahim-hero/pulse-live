@@ -103,6 +103,53 @@ export async function runDueChecks(): Promise<number> {
   const dueMonitors = due.rows as unknown as Monitor[]
   if (dueMonitors.length === 0) return 0
 
-  await Promise.allSettled(dueMonitors.map((m) => checkMonitor(m)))
+  const results = await Promise.allSettled(dueMonitors.map((m) => checkMonitor(m)))
+  for (const [i, r] of results.entries()) {
+    if (r.status === 'rejected') {
+      console.error(
+        `[pulse] check failed for monitor ${dueMonitors[i]?.id} (${dueMonitors[i]?.name}):`,
+        r.reason instanceof Error ? r.reason.message : r.reason,
+      )
+    }
+  }
   return dueMonitors.length
+}
+
+/** Detailed variant used by the worker endpoint for observability. */
+export async function runDueChecksDetailed(): Promise<{
+  checked: number
+  failures: { id: number; name: string; error: string }[]
+}> {
+  const due = await db.execute<Monitor & Record<string, unknown>>(sql`
+    SELECT m.id, m.name, m.url, m.method,
+           m.interval_seconds AS "intervalSeconds",
+           m.expected_status AS "expectedStatus",
+           m.slug, m.active, m.created_at AS "createdAt"
+    FROM monitors m
+    LEFT JOIN LATERAL (
+      SELECT c.checked_at FROM checks c
+      WHERE c.monitor_id = m.id
+      ORDER BY c.checked_at DESC
+      LIMIT 1
+    ) lc ON true
+    WHERE m.active = true
+      AND (lc.checked_at IS NULL
+           OR lc.checked_at <= now() - make_interval(secs => m.interval_seconds))
+  `)
+
+  const dueMonitors = due.rows as unknown as Monitor[]
+  if (dueMonitors.length === 0) return { checked: 0, failures: [] }
+
+  const results = await Promise.allSettled(dueMonitors.map((m) => checkMonitor(m)))
+  const failures: { id: number; name: string; error: string }[] = []
+  for (const [i, r] of results.entries()) {
+    if (r.status === 'rejected') {
+      failures.push({
+        id: dueMonitors[i].id,
+        name: dueMonitors[i].name,
+        error: r.reason instanceof Error ? r.reason.message : String(r.reason),
+      })
+    }
+  }
+  return { checked: dueMonitors.length, failures }
 }
