@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { runDueChecks } from '@/lib/checker'
+import { runDueChecksDetailed } from '@/lib/checker'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,11 +9,11 @@ export const dynamic = 'force-dynamic'
  * - On Zerops, the dedicated worker service calls this endpoint on an interval.
  */
 export async function POST() {
-  const checked = await runDueChecks()
-  return NextResponse.json({ checked })
+  const result = await runDueChecksDetailed()
+  return NextResponse.json(result)
 }
 
 export async function GET() {
-  const checked = await runDueChecks()
-  return NextResponse.json({ checked })
+  const result = await runDueChecksDetailed()
+  return NextResponse.json(result)
 }
