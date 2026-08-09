@@ -22,6 +22,7 @@ zerops:
         - corepack enable
         - pnpm install --frozen-lockfile
         - pnpm build
+      cache: node_modules
       deployFiles:
         - .next
         - public
@@ -37,7 +38,8 @@ zerops:
       envVariables:
         NODE_ENV: production
         DATABASE_URL: postgresql://${db_user}:${db_password}@db:5432/${db_dbName}
-      start: pnpm start
+      # runtime containers ship npm (not pnpm) — do not use pnpm here
+      start: npm start
 
   - setup: worker
     build:
