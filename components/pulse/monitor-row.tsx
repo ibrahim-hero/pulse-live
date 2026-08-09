@@ -52,7 +52,7 @@ export function MonitorRow({
   }
 
   return (
-    <li className="rounded-lg border border-border bg-card">
+    <li className="glass rounded-2xl">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
